@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surat Kecil Buat Manusia Favoritku</title>
+  <meta name="description" content="Surat kecil buat manusia favoritku sebelum 2027. Jangan cuma baca sekilas, harus sampai habis!" />
+  <meta property="og:title" content="Surat Kecil Buat Manusia Favoritku" />
+  <meta property="og:description" content="Klik suratnya! Khusus buat kamu, ga dibagikan ke orang lain." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Subtle Paper Grain Overlay & Sunlit Dappled Light -->
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="sunlight-dapple" aria-hidden="true"></div>
+
+  <!-- Interactive Canvas for Warm Dust Motes & Pressed-Petal Confetti -->
+  <canvas id="desk-canvas" aria-hidden="true"></canvas>
+
+  <!-- Reading Progress Hairline -->
+  <div class="read-progress" aria-hidden="true">
+    <div id="read-progress-bar" class="read-progress__bar"></div>
+  </div>
+
+  <!-- Minimal Editorial Top Bar -->
+  <header class="top-bar">
+    <div class="postmark-tag">
+      <span>EDISI SEBELUM 2027</span>
+    </div>
+    <button
+      id="music-toggle"
+      class="sound-btn"
+      type="button"
+      aria-label="Aktifkan atau matikan musik latar"
+      aria-pressed="false"
+      title="Musik Kotak Musik"
+    >
+      <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <line x1="22" y1="9" x2="16" y2="15" />
+        <line x1="16" y1="9" x2="22" y2="15" />
+      </svg>
+      <span class="sound-btn__label">Musik</span>
+    </button>
+  </header>
+
+  <main id="stage" class="stage">
+    <!-- =========================================================
+         STAGE 1: 3D COTTON ENVELOPE DIORAMA ON SUNLIT DESK
+         ========================================================= -->
+    <section id="envelope-stage" class="envelope-stage" aria-label="Pembuka Surat">
+      <div class="desk-heading">
+        <p class="desk-kicker">PENGIRIMAN KHUSUS • DESEMBER 2026</p>
+        <h1 class="desk-title">Surat Kecil Buat <em>Manusia Favoritku</em></h1>
+      </div>
+
+      <button id="env" class="envelope-trigger" type="button" aria-label="Buka amplop surat">
+        <div class="envelope-scene" id="envelope-scene">
+          <div class="envelope-shadow" aria-hidden="true"></div>
+
+          <div class="envelope-body" id="envelope-3d">
+            <!-- 3D Extruded Paper Thickness Edge -->
+            <div class="env-thickness" aria-hidden="true"></div>
+
+            <!-- Back layer -->
+            <div class="env-back"></div>
+
+            <!-- Inner letter card peeking out in 3D -->
+            <div class="env-card">
+              <div class="env-card__border">
+                <span class="env-card__mini-kicker">UNTUK KAMU</span>
+                <span class="env-card__script">Jangan cuma baca sekilas ya.</span>
+              </div>
+            </div>
+
+            <!-- Front envelope folds -->
+            <div class="env-fold-left"></div>
+            <div class="env-fold-right"></div>
+            <div class="env-fold-bottom"></div>
+
+            <!-- 3D Floating Postage Stamp & Handwritten Address -->
+            <div class="env-front-details" aria-hidden="true">
+              <div class="stamp-box">
+                <span class="stamp-box__year">2027</span>
+                <svg class="stamp-box__flower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+                  <path d="M12 4.5c1.5 0 2.5 2 2.5 4.2S13.5 11 12 11s-2.5-.1-2.5-2.3S10.5 4.5 12 4.5z" />
+                  <path d="M12 19.5c-1.5 0-2.5-2-2.5-4.2S10.5 13 12 13s2.5.1 2.5 2.3-1 4.2-2.5 4.2z" />
+                  <path d="M4.5 12c0-1.5 2-2.5 4.2-2.5S11 10.5 11 12s-.1 2.5-2.3 2.5S4.5 13.5 4.5 12z" />
+                  <path d="M19.5 12c0 1.5-2 2.5-4.2 2.5S13 13.5 13 12s.1-2.5 2.3-2.5 4.2 1 4.2 2.5z" />
+                </svg>
+                <span class="stamp-box__sub">POST</span>
+              </div>
+              <div class="env-address">
+                <span class="env-address__to">Kepada: Manusia Favoritku</span>
+                <span class="env-address__from">Dari: Teman Virtualmu</span>
+              </div>
+            </div>
+
+            <!-- 3D Top Flap -->
+            <div class="env-flap"></div>
+
+            <!-- 3D Embossed Crimson Wax Seal -->
+            <div class="wax-seal" aria-hidden="true">
+              <div class="wax-seal__inner">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="wax-seal__icon">
+                  <path d="M12 20.6l-1.35-1.23C5.8 14.98 2.6 12.08 2.6 8.55 2.6 5.66 4.86 3.4 7.75 3.4c1.63 0 3.2.76 4.25 1.96C13.05 4.16 14.62 3.4 16.25 3.4c2.89 0 5.15 2.26 5.15 5.15 0 3.53-3.2 6.43-8.05 10.82L12 20.6z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="envelope-action">
+          <span class="envelope-action__btn">Buka Suratnya</span>
+          <span class="envelope-action__hint">Ketuk segel lilin untuk membuka</span>
+        </div>
+      </button>
+    </section>
+
+    <!-- =========================================================
+         STAGE 2: 3D STACKED STATIONERY SLIP (4 INTRO SLIDES)
+         ========================================================= -->
+    <section id="slides-stage" class="slip-scene" aria-live="polite" hidden>
+      <div class="stationery-slip" id="slip-3d">
+        <div class="paper-stack paper-stack--1" aria-hidden="true"></div>
+        <div class="paper-stack paper-stack--2" aria-hidden="true"></div>
+        <div class="washi-tape washi-tape--top" aria-hidden="true"></div>
+
+        <!-- Hand-drawn Ink & Watercolor Bear Illustration (3D elevated) -->
+        <div class="bear-medallion">
+          <div id="mascot" class="bear-art" data-mood="excited" aria-hidden="true">
+            <svg class="bear-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="62" r="46" fill="#F6E6DC" />
+              <circle cx="72" cy="52" r="24" fill="#F2D3D6" opacity="0.55" />
+              <g class="bear-ear bear-ear--left">
+                <circle cx="33" cy="36" r="14" fill="#E6C9B0" stroke="#3D2C24" stroke-width="2.2" />
+                <circle cx="33" cy="36" r="7.5" fill="#EAC1C4" />
+              </g>
+              <g class="bear-ear bear-ear--right">
+                <circle cx="87" cy="36" r="14" fill="#E6C9B0" stroke="#3D2C24" stroke-width="2.2" />
+                <circle cx="87" cy="36" r="7.5" fill="#EAC1C4" />
+              </g>
+              <ellipse cx="60" cy="64" rx="35" ry="31" fill="#EBD2BC" stroke="#3D2C24" stroke-width="2.2" />
+              <ellipse cx="60" cy="71" rx="15" ry="12" fill="#FCF7F0" stroke="#3D2C24" stroke-width="1.6" />
+              <ellipse cx="60" cy="66.5" rx="4.6" ry="3.3" fill="#3D2C24" />
+              <path d="M54.5 73.2C56.2 75.8 58.6 75.8 60 73.8C61.4 75.8 63.8 75.8 65.5 73.2" stroke="#3D2C24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <g class="bear-eyes">
+                <circle cx="45" cy="57" r="3.6" fill="#3D2C24" />
+                <circle cx="75" cy="57" r="3.6" fill="#3D2C24" />
+              </g>
+              <g class="bear-eyes-happy">
+                <path d="M40.5 58C42.5 54 47.5 54 49.5 58" stroke="#3D2C24" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M70.5 58C72.5 54 77.5 54 79.5 58" stroke="#3D2C24" stroke-width="2.2" stroke-linecap="round" />
+              </g>
+              <ellipse cx="37" cy="66" rx="6.5" ry="3.8" fill="#D98A95" opacity="0.52" />
+              <ellipse cx="83" cy="66" rx="6.5" ry="3.8" fill="#D98A95" opacity="0.52" />
+              <g class="bear-heart-group">
+                <path class="bear-mini-heart" d="M60 102l-1-.9c-3.5-3.2-5.8-5.3-5.8-7.9 0-2.1 1.6-3.7 3.7-3.7 1.2 0 2.3.6 3.1 1.4.8-.8 1.9-1.4 3.1-1.4 2.1 0 3.7 1.6 3.7 3.7 0 2.6-2.3 4.7-5.8 7.9l-1 .9z" fill="#A62F3E" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="slip-meta">
+          <span id="slide-counter" class="slip-counter">01 / 04</span>
+        </div>
+
+        <div class="slide-text-wrap">
+          <h2 id="slide" class="slide-text">HALOOOO, PEMILIK NAMA YANG SERING AKU TUNGGU DI NOTIFIKASI!</h2>
+        </div>
+
+        <div class="hairline-progress" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25">
+          <div class="hairline-progress__fill" id="fill"></div>
+        </div>
+
+        <button id="skip-slide" class="text-link" type="button">Lanjut →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 3: 3D UNFOLDING COTTON-PAPER EDITORIAL LETTER SHEET
+         ========================================================= -->
+    <div id="letter-stage" class="letter-scene" hidden>
+      <article class="letter-sheet" id="letter-sheet">
+        <!-- 3D Stacked Paper Layers Underneath -->
+        <div class="sheet-stack sheet-stack--1" aria-hidden="true"></div>
+        <div class="sheet-stack sheet-stack--2" aria-hidden="true"></div>
+
+        <!-- Top Decorative Postal Header -->
+        <header class="letterhead">
+          <div class="letterhead__meta">
+            <span>NO. 01 / SEBELUM 2027</span>
+            <span>KHUSUS BUAT KAMU</span>
+          </div>
+
+          <div class="letterhead__stamp-row">
+            <div class="letterhead__kicker">💌 SURAT KECIL BUAT MANUSIA FAVORITKU</div>
+          </div>
+
+          <h1 id="letter-hero-title" class="letterhead__title"></h1>
+
+          <div class="intro-note">
+            <div class="washi-tape washi-tape--corner" aria-hidden="true"></div>
+            <p id="letter-intro" class="intro-note__text"></p>
+          </div>
+        </header>
+
+        <!-- Botanical Ink Divider -->
+        <div class="editorial-divider" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.2" width="36" height="16">
+            <path d="M2 8h10M24 8h10" />
+            <path d="M18 3c1.6 1.8 1.6 8.2 0 10-1.6-1.8-1.6-8.2 0-10z" />
+            <path d="M13 8c1.8-1.6 8.2-1.6 10 0-1.8 1.6-8.2 1.6-10 0z" />
+          </svg>
+          <span></span>
+        </div>
+
+        <!-- 01 - 06 Editorial Chapters (Typed briskly in sequence) -->
+        <div id="letter-sections" class="chapters"></div>
+
+        <!-- Special Quote Note Card (3D Taped Note) -->
+        <section id="quote-card" class="quote-card" aria-label="Ada yang mau aku bilang" hidden>
+          <div class="washi-tape washi-tape--left" aria-hidden="true"></div>
+          <div class="washi-tape washi-tape--right" aria-hidden="true"></div>
+          <p class="quote-card__label">🎀 ADA YANG MAU AKU BILANG...</p>
+          <blockquote id="special-quote-text" class="quote-card__body"></blockquote>
+        </section>
+
+        <!-- Interactive 3D Letterpress Secret Card -->
+        <section id="secret-card" class="secret-card" aria-label="Tombol rahasia" hidden>
+          <p class="secret-card__kicker">💗 PENCET TOMBOL INI DULU!</p>
+
+          <button id="secret-btn" class="letterpress-btn" type="button" aria-expanded="false">
+            <span class="letterpress-btn__text">KAMU TEMAN TERFAVORITKU!</span>
+          </button>
+
+          <div class="secret-fold-wrap">
+            <div id="secret-reveal" class="secret-slip" hidden>
+              <span class="secret-slip__stamp" aria-hidden="true">RAHASIA TERBUKA</span>
+              <p id="secret-reveal-text" class="secret-slip__text"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Perforated Little Disclaimer Colophon -->
+        <footer id="disclaimer-card" class="disclaimer-card" aria-label="Little disclaimer" hidden>
+          <div class="perforation" aria-hidden="true"></div>
+          <h2 class="disclaimer-card__title">♡ little disclaimer ♡</h2>
+          <p id="disclaimer-p1" class="disclaimer-card__text"></p>
+          <p id="disclaimer-p2" class="disclaimer-card__text"></p>
+          <p id="disclaimer-sign" class="disclaimer-card__sign"></p>
+
+          <div id="letter-footer-actions" class="letter-footer-actions" hidden>
+            <button id="read-stamp-btn" class="stamp-action-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                <path d="M12 20.6l-1.35-1.23C5.8 14.98 2.6 12.08 2.6 8.55 2.6 5.66 4.86 3.4 7.75 3.4c1.63 0 3.2.76 4.25 1.96C13.05 4.16 14.62 3.4 16.25 3.4c2.89 0 5.15 2.26 5.15 5.15 0 3.53-3.2 6.43-8.05 10.82L12 20.6z" />
+              </svg>
+              <span id="read-stamp-label">Sudah Dibaca Sampai Habis</span>
+            </button>
+
+            <button id="replay" class="replay-link" type="button">
+              Baca ulang dari awal
+            </button>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <!-- Floating Skip-Typing Pill (Only visible while typing is active) -->
+  <button id="skip-typing-btn" class="skip-typing-btn" type="button" hidden>
+    Tampilkan semua cepat ↷
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
