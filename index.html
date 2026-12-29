@@ -37,7 +37,7 @@
       type="button"
       aria-label="Aktifkan atau matikan musik latar"
       aria-pressed="false"
-      title="Musik Kotak Musik"
+      title="Musik Latar"
     >
       <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M11 5L6 9H2v6h4l5 4V5z" />
@@ -282,6 +282,9 @@
   <button id="skip-typing-btn" class="skip-typing-btn" type="button" hidden>
     Tampilkan semua cepat ↷
   </button>
+
+  <!-- Background Audio (Hidden, sound latar only) -->
+  <audio id="bg-music" src="bg-music.mp3" loop preload="auto" aria-hidden="true"></audio>
 
   <script src="script.js"></script>
 </body>

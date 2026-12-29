@@ -174,89 +174,49 @@ class DeskAtmosphere {
 }
 
 /* =========================================================================
-   2. GENTLE MUSIC-BOX SYNTH (WEB AUDIO API)
+   2. BACKGROUND MUSIC PLAYER (HTML5 AUDIO)
    ========================================================================= */
-class MusicBox {
-  constructor() {
-    this.ctx = null;
+class BackgroundMusic {
+  constructor(audioEl, src = 'bg-music.mp3') {
+    this.audio = audioEl || new Audio(src);
+    this.audio.loop = true;
+    this.audio.volume = 0.35;
     this.isPlaying = false;
-    this.timer = null;
-    this.step = 0;
-    this.notes = [
-      349.23, 440.0, 523.25, 659.25, 523.25, 440.0,
-      329.63, 392.0, 493.88, 659.25, 493.88, 392.0,
-      293.66, 349.23, 440.0, 523.25, 440.0, 349.23,
-      261.63, 329.63, 392.0, 523.25, 392.0, 329.63,
-    ];
+    this.onChange = null;
+
+    this.audio.addEventListener('play', () => {
+      this.isPlaying = true;
+      if (this.onChange) this.onChange(true);
+    });
+
+    this.audio.addEventListener('pause', () => {
+      this.isPlaying = false;
+      if (this.onChange) this.onChange(false);
+    });
   }
 
-  ensureContext() {
-    if (!this.ctx) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (AudioCtx) this.ctx = new AudioCtx();
+  async start() {
+    if (this.isPlaying) return true;
+    try {
+      await this.audio.play();
+      return true;
+    } catch {
+      this.isPlaying = false;
+      if (this.onChange) this.onChange(false);
+      return false;
     }
-    if (this.ctx && this.ctx.state === 'suspended') {
-      this.ctx.resume();
-    }
-  }
-
-  playNote(freq) {
-    if (!this.ctx) return;
-    const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const overtone = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    const overtoneGain = this.ctx.createGain();
-
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now);
-
-    overtone.type = 'triangle';
-    overtone.frequency.setValueAtTime(freq * 2, now);
-    overtoneGain.gain.setValueAtTime(0.06, now);
-
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.045, now + 0.03);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.55);
-
-    osc.connect(gain);
-    overtone.connect(overtoneGain);
-    overtoneGain.connect(gain);
-    gain.connect(this.ctx.destination);
-
-    osc.start(now);
-    overtone.start(now);
-    osc.stop(now + 1.6);
-    overtone.stop(now + 1.6);
-  }
-
-  start() {
-    if (this.isPlaying) return;
-    this.ensureContext();
-    if (!this.ctx) return;
-    this.isPlaying = true;
-    this.tick();
-  }
-
-  tick() {
-    if (!this.isPlaying) return;
-    this.playNote(this.notes[this.step % this.notes.length]);
-    this.step += 1;
-    this.timer = setTimeout(() => this.tick(), 660);
   }
 
   stop() {
-    this.isPlaying = false;
-    if (this.timer) {
-      clearTimeout(this.timer);
-      this.timer = null;
-    }
+    this.audio.pause();
   }
 
-  toggle() {
-    if (this.isPlaying) this.stop();
-    else this.start();
-    return this.isPlaying;
+  async toggle() {
+    if (this.isPlaying) {
+      this.stop();
+      return false;
+    }
+    return this.start();
   }
 }
 
@@ -293,7 +253,7 @@ function attach3DTilt(targetEl, maxDeg = 10, defaultRx = 0, defaultRy = 0) {
    ========================================================================= */
 document.addEventListener('DOMContentLoaded', () => {
   const desk = new DeskAtmosphere(document.getElementById('desk-canvas'));
-  const musicBox = new MusicBox();
+  const bgMusic = new BackgroundMusic(document.getElementById('bg-music'), 'bg-music.mp3');
 
   const stage = document.getElementById('stage');
   const musicToggle = document.getElementById('music-toggle');
@@ -354,12 +314,17 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', updateReadProgress, { passive: true });
 
   // Music Toggle
+  let userMutedMusic = false;
+
   function syncMusicButton() {
-    musicToggle.setAttribute('aria-pressed', String(musicBox.isPlaying));
+    musicToggle.setAttribute('aria-pressed', String(bgMusic.isPlaying));
   }
 
-  musicToggle.addEventListener('click', () => {
-    musicBox.toggle();
+  bgMusic.onChange = () => syncMusicButton();
+
+  musicToggle.addEventListener('click', async () => {
+    const playing = await bgMusic.toggle();
+    userMutedMusic = !playing;
     syncMusicButton();
   });
 
@@ -376,9 +341,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const rect = envBtn.getBoundingClientRect();
     desk.burstPetals(rect.left + rect.width / 2, rect.top + rect.height * 0.42, 34);
 
-    if (!musicBox.isPlaying) {
-      musicBox.start();
-      syncMusicButton();
+    if (!bgMusic.isPlaying && !userMutedMusic) {
+      bgMusic.start();
     }
 
     envBtn.classList.add('is-opening');
